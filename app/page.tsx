@@ -31,6 +31,30 @@ const page = () => {
       description: "Complete the look",
     },
   ];
+
+  const Products = [
+    {
+      name: "The Royal Agbada",
+      category: "Traditional Collection",
+      image: "/product-agbada.jpeg",
+    },
+    {
+      name: "The Classic Senator",
+      category: "Senator Collection",
+      image: "/product-senator.jpeg",
+    },
+    {
+      name: "The Signature Kaftan",
+      category: "Kaftan Collection",
+      image: "/product-kaftan.jpeg",
+    },
+    {
+      name: "The Modern Two-Piece",
+      category: "Contemporary Collection",
+      image: "/product-two-piece.jpeg",
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <header className="absolute inset-x-0 top-0 z-20 text-white">
@@ -210,6 +234,38 @@ const page = () => {
             Distinctive African menswear. Timeless style. Exceptional
             craftmanship
           </p>
+        </div>
+
+        <div>
+          {Products.map((product) => {
+            <Link key={product.name} href="/shop" className="group block">
+              <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
+                <Image
+                  src={product.image}
+                  alt={`JOKS ${product.name}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              <div className="pt-5">
+                <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                  {product.category}
+                </p>
+
+                <h3 className="font-serif text-xl">{product.name}</h3>
+
+                <p className="mt-2 text-xs text-neutral-600">
+                  Price on request
+                </p>
+
+                <span className="mt-4 inline-block border-b border-neutral-400 pb-1 text-[10px] uppercase tracking-[0.2em] transition-colors group-hover:border-black">
+                  Discover Piece
+                </span>
+              </div>
+            </Link>;
+          })}
         </div>
       </section>
     </main>
