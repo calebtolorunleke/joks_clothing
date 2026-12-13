@@ -10,10 +10,20 @@ const page = () => {
   ];
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      <header className="absolute inset-x-0 top-0 z-10">
+      <header className="absolute inset-x-0 top-0 z-20 text-white">
+        {" "}
         <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 md:px-12">
-          <Link href="/" className="text-2xl font-semibold tracking-[0.5em] ">
-            JOKS
+          <Link
+            href="/"
+            className="flex flex-col items-center leading-none text-white"
+            aria-label="Joks Clothing home"
+          >
+            <span className="font-serif text-4xl font-bold tracking-[0.12em]">
+              JOKS
+            </span>
+            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
+              CLOTHING
+            </span>
           </Link>
           <div className="hidden md:flex items-center gap-10">
             {navigation.map((item) => (
@@ -26,7 +36,10 @@ const page = () => {
               </a>
             ))}
           </div>
-          <Link href="#shop" className="text-xs uppercase tracking-[0.16em]">
+          <Link
+            href="#shop"
+            className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
+          >
             Shop
           </Link>
         </nav>
@@ -62,8 +75,11 @@ const page = () => {
       </section>
 
       {/* two shopping experiences  */}
-      <section className="grid gap-12 px-6 py-24 md:grid-cols-2 md:px-12 md:py-32">
-        <div id="ready-to-wear">
+      <section className="grid gap-8 px-6 py-24 md:grid-cols-2 md:px-12 md:py-28">
+        <div
+          id="ready-to-wear"
+          className="group relative min-h-[520px] overflow-hidden bg-neutral-300"
+        >
           <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
             The Collection
           </p>
@@ -76,7 +92,10 @@ const page = () => {
           </a>
         </div>
 
-        <div id="custom-design">
+        <div
+          id="custom-design"
+          className="group relative min-h-[520px] overflow-hidden  bg-neutral-300"
+        >
           <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
             Made for You
           </p>
