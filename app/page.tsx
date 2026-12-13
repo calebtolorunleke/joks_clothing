@@ -267,6 +267,14 @@ const page = () => {
             </Link>;
           })}
         </div>
+        <div className="mt-16 text-center">
+          <Link
+            href="/shop"
+            className="inline-block border border-neutral-800 px-10 py-4 text-[10px] uppercase tracking-[0.25em] transition-colors hover:bg-neutral-900 hover:text-white"
+          >
+            Explore All Pieces
+          </Link>
+        </div>
       </section>
     </main>
   );
