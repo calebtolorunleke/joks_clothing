@@ -202,9 +202,11 @@ const page = () => {
       {/* the joks edit */}
       <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="mb-4 text-xs uppercase tracking-[0.35em] text-neutral-500">Curated for the Modern Gentleman</p>
+          <p className="mb-4 text-xs uppercase tracking-[0.35em] text-neutral-500">
+            Curated for the Modern Gentleman
+          </p>
           <h2 className="font-serif text-4xl md:text-5xl">The JOKS Edit</h2>
-          <p>
+          <p className="mt-4 text-sm leading-7 text-neutral-600">
             Distinctive African menswear. Timeless style. Exceptional
             craftmanship
           </p>
