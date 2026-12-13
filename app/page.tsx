@@ -198,6 +198,18 @@ const page = () => {
           ))}
         </div>
       </section>
+
+      {/* the joks edit */}
+      <section className="px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p>Curated for the Modern Gentleman</p>
+          <h2>The JOKS Edit</h2>
+          <p>
+            Distinctive African menswear. Timeless style. Exceptional
+            craftmanship
+          </p>
+        </div>
+      </section>
     </main>
   );
 };
