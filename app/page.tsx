@@ -80,22 +80,39 @@ const page = () => {
           id="ready-to-wear"
           className="group relative min-h-[520px] overflow-hidden bg-neutral-300"
         >
-          <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
-            The Collection
-          </p>
-          <h2 className="font-serif text-4xl">Ready-to-Wear</h2>
-          <a
-            href="#shop"
-            className="mt-5 inline-block text-xs uppercase tracking-widest underline-offset-8"
-          >
-            Explore Collection
-          </a>
+          <img
+            src="/ready-to-wear.jpeg"
+            alt="JOKS Ready-to-Wear fashion collection"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
+          <div>
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
+              The Collection
+            </p>
+            <h2 className="font-serif text-4xl">Ready-to-Wear</h2>
+            <a
+              href="#shop"
+              className="mt-5 inline-block text-xs uppercase tracking-widest underline-offset-8"
+            >
+              Explore Collection
+            </a>
+          </div>
         </div>
 
         <div
           id="custom-design"
           className="group relative min-h-[520px] overflow-hidden  bg-neutral-300"
         >
+          <img
+            src="./custom-design.jpeg"
+            alt="JOKS bespoke custom fashion design"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
           <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
             Made for You
           </p>
