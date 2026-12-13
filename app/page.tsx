@@ -237,7 +237,7 @@ const page = () => {
         </div>
 
         <div>
-          {Products.map((product) => {
+          {Products.map((product) => (
             <Link key={product.name} href="/shop" className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
                 <Image
@@ -264,8 +264,8 @@ const page = () => {
                   Discover Piece
                 </span>
               </div>
-            </Link>;
-          })}
+            </Link>
+          ))}
         </div>
         <div className="mt-16 text-center">
           <Link
