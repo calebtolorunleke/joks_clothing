@@ -105,25 +105,29 @@ const page = () => {
 
         <div
           id="custom-design"
-          className="group relative min-h-[520px] overflow-hidden  bg-neutral-300"
+          className="group relative min-h-[520px] overflow-hidden bg-neutral-300"
         >
-          <img
-            src="./custom-design.jpeg"
+          <Image
+            src="/custom-design.jpeg"
             alt="JOKS bespoke custom fashion design"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <p className="mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
-            Made for You
-          </p>
-          <h2 className="font-serif text-4xl">Custom Design</h2>
-          <a
-            href="#shop"
-            className="mt-5 inline-block text-xs uppercase tracking-widest underline-offset-8"
-          >
-            Discover Bespoke
-          </a>
+          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
+
+          <div className="absolute inset-x-0 bottom-0 p-8 text-white md:p-12">
+            <p className="mb-3 text-xs uppercase tracking-[0.3em]">
+              Made for You
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl">Custom Design</h2>
+            <a
+              href="#shop"
+              className="mt-6 inline-block border-b border-white pb-2 text-xs uppercase tracking-[0.2em]"
+            >
+              Discover Bespoke
+            </a>
+          </div>
         </div>
       </section>
     </main>
