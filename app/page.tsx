@@ -325,7 +325,7 @@ const page = () => {
       </section>
 
       {/* bespoke design */}
-      <section className="bg-[#242321] text-white">
+      <section id="bespoke" className="bg-[#242321] text-white">
         <div className="grid md:grid-cols-2">
           <div className="flex flex-col justify-center px-6 py-20 md:px-16 lg:px-24 md:py-28">
             <p className="mb-5 text-xs uppercase tracking-[0.35em] text-neutral-400">
