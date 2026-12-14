@@ -232,7 +232,7 @@ const page = () => {
           <h2 className="font-serif text-4xl md:text-5xl">The JOKS Edit</h2>
           <p className="mt-4 text-sm leading-7 text-neutral-600">
             Distinctive African menswear. Timeless style. Exceptional
-            craftmanship
+            craftsmanship
           </p>
         </div>
 
