@@ -32,7 +32,7 @@ const page = () => {
     },
   ];
 
-  const Products = [
+  const products = [
     {
       name: "The Royal Agbada",
       category: "Traditional Collection",
@@ -237,7 +237,7 @@ const page = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {Products.map((product) => (
+          {products.map((product) => (
             <Link key={product.name} href="/shop" className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
                 <Image
