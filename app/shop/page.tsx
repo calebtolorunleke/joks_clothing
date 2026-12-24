@@ -122,6 +122,8 @@ const page = () => {
           Explore the Collections
         </a>
       </section>
+
+      {/* modern style gallery */}
       <section className="px-6 md:px-12">
         <div className="relative mx-auto h-[380px] max-w-[1600px] overflow-hidden bg-neutral-300 md:h-[560px]">
           <img
@@ -153,6 +155,17 @@ const page = () => {
               Discover the Edit
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Collections  */}
+      <section
+        id="collections"
+        className="scroll-mt-8 mb-12 max-w-2xl text-center"
+      >
+        <div>
+          <p>Explore JOKS</p>
+          <h2>Shop by Collection</h2>
         </div>
       </section>
     </main>
