@@ -64,41 +64,41 @@ const page = () => {
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <header className="border-b border-neutral-200 bg-[#f8f7f4]">
-        <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-6 md:px-12">
-          {" "}
-          <Link
-            href="/"
-            aria-label="JOKS Clothing home"
-            className="flex flex-col items-center leading-none"
-          >
-            <span className="font-serif text-3xl font-bold tracking-[0.12em]">
-              JOKS
-            </span>
-            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
-              CLOTHING
-            </span>
-          </Link>
-          <div className="flex items-center gap-6 md:gap-10">
+              <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+
+        <Link
+          href="/"
+          aria-label="JOKS Clothing home"
+          className="flex flex-col items-center leading-none"
+        >
+          <span className="font-serif text-3xl font-bold tracking-[0.12em]">
+            JOKS
+          </span>
+          <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
+            CLOTHING
+          </span>
+        </Link>
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-10 md:flex"
+        >
+          {navigation.map((item) => (
             <Link
-              href="/"
-              className="text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-50"
+              key={item.name}
+              href={item.href}
+              className="text-xs uppercase tracking-[0.18em] text-neutral-600 transition-colors hover:text-[#9b7653]"
             >
-              Home
+              {item.name}
             </Link>
-            <Link
-              href="/#our-story"
-              className="hidden text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-50 sm:block"
-            >
-              Our Story
-            </Link>
-            <a
-              href="mailto:info@joksclothing.com"
-              className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
-            >
-              Get in Touch
-            </a>
-          </div>
+          ))}
         </nav>
+        <a
+          href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
+          className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
+        >
+          Get in Touch
+        </a>
+        </div>
       </header>
     </main>
   );
