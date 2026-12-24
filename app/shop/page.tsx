@@ -161,11 +161,19 @@ const page = () => {
       {/* Collections  */}
       <section
         id="collections"
-        className="scroll-mt-8 mb-12 max-w-2xl text-center"
+        className="scroll-mt-8 px-6 md:px-12 py-20 md:py-28 "
       >
-        <div>
-          <p>Explore JOKS</p>
-          <h2>Shop by Collection</h2>
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="mb-4 text-[10px] uppercase tracking-[0.35em] text-neutral-500">
+            Explore JOKS
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl">
+            Shop by Collection
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-neutral-600">
+            From distinguished traditional pieces to contemporary essentials,
+            find a style that speaks to you.
+          </p>
         </div>
       </section>
     </main>
