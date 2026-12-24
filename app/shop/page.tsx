@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import Image from "next/image";
 
 const page = () => {
   const navigation = [
@@ -135,7 +136,7 @@ const page = () => {
       {/* modern style gallery */}
       <section className="px-6 md:px-12">
         <div className="relative mx-auto h-[380px] max-w-[1600px] overflow-hidden bg-neutral-300 md:h-[560px]">
-          <img
+          <Image
             src="/ready-to-wear.jpeg"
             alt="JOKS Clothing ready-to-wear collection"
             fill
@@ -192,7 +193,7 @@ const page = () => {
               href={`#${collection.id}`}
               className="group relative block h-[390px] overflow-hidden bg-neutral-300"
             >
-              <img
+              <Image
                 src={collection.image}
                 alt={`JOKS ${collection.name} collection`}
                 fill
@@ -237,7 +238,7 @@ const page = () => {
             <article key={product.name} id={product.id} className="scroll-mt-8">
               <Link href={enquiryLink(product.name)} className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
-                  <img
+                  <Image
                     src={product.image}
                     alt={`JOKS ${product.name}`}
                     fill
