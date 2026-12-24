@@ -192,10 +192,14 @@ const page = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-              <div>
-                <p>{collection.description}</p>
-                <h3>{collection.name}</h3>
-                <span>Explore</span>
+              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-white/80">
+                  {collection.description}
+                </p>
+                <h3 className="font-serif text-3xl">{collection.name}</h3>
+                <span className="mt-4 inline-block border-b border-white/80 pb-1 text-[10px] uppercase tracking-[0.2em]">
+                  Explore
+                </span>
               </div>
             </a>
           ))}
