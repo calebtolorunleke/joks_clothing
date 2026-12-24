@@ -100,6 +100,8 @@ const page = () => {
         </div>
       </header>
 
+      {/* collections section  */}
+
       <section className="px-6 pb-14 pt-16 text-center md:px-12 md:pb-20 md:pt-24">
         <p className="mb-5 text-[10px] uppercase tracking-[0.4em] text-neutral-500 md:text-xs">
           The JOKS Collection
