@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 const page = () => {
@@ -54,7 +55,27 @@ const page = () => {
       id: "contemporary",
     },
   ];
-  return <div>page</div>;
+  return (
+    <main>
+      <header>
+        <nav>
+          {" "}
+          <Link
+            href="/"
+            aria-label="JOKS Clothing home"
+            className="flex flex-col items-center leading-none"
+          >
+            <span className="font-serif text-3xl font-bold tracking-[0.12em]">
+              JOKS
+            </span>
+            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
+              CLOTHING
+            </span>
+          </Link>
+        </nav>
+      </header>
+    </main>
+  );
 };
 
 export default page;
