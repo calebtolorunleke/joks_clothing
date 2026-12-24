@@ -61,6 +61,15 @@ const page = () => {
       id: "contemporary",
     },
   ];
+
+  function enquiryLink(productName: string) {
+    const subject = encodeURIComponent(`Enquiry about ${productName}`);
+    const body = encodeURIComponent(
+      `Hello JOKS Clothing,\n\nI would like to make an enquiry about ${productName}.\n\nPlease share more details about this piece, including pricing and availability.\n\nThank you.`,
+    );
+
+    return `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
+  }
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <header className="border-b border-neutral-200 bg-[#f8f7f4]">
@@ -202,6 +211,53 @@ const page = () => {
                 </span>
               </div>
             </a>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="pieces"
+        className="scroll-mt-8 bg-[#efede8] px-6 py-20 md:px-12 md:py-28"
+      >
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="mb-4 text-[10px] uppercase tracking-[0.35em] text-neutral-500">
+            Curated for the Modern Gentleman
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl">The JOKS Edit</h2>
+          <p className="mt-4 text-sm leading-7 text-neutral-600">
+            A considered selection of distinctive pieces, defined by detail, fit
+            and craftsmanship.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => (
+            <article key={product.name} id={product.id} className="scroll-mt-8">
+              <Link href={enquiryLink(product.name)} className="group block">
+                <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
+                  <img
+                    src={product.image}
+                    alt={`JOKS ${product.name}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="pt-5">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                    {product.category}
+                  </p>
+                  <h3 className="font-serif text-xl">{product.name}</h3>
+                  <p className="mt-2 text-xs text-neutral-600">
+                    Price on request
+                  </p>
+                  <span className="mt-4 inline-block border-b border-neutral-400 pb-1 text-[10px] uppercase tracking-[0.2em] transition-colors group-hover:border-black">
+                    Enquire About This Piece
+                  </span>
+                </div>
+              </Link>
+            </article>
           ))}
         </div>
       </section>
