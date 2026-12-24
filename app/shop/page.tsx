@@ -58,7 +58,7 @@ const page = () => {
   return (
     <main>
       <header>
-        <nav>
+        <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-6 md:px-12">
           {" "}
           <Link
             href="/"
