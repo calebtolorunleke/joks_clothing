@@ -64,42 +64,62 @@ const page = () => {
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <header className="border-b border-neutral-200 bg-[#f8f7f4]">
-              <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-
-        <Link
-          href="/"
-          aria-label="JOKS Clothing home"
-          className="flex flex-col items-center leading-none"
-        >
-          <span className="font-serif text-3xl font-bold tracking-[0.12em]">
-            JOKS
-          </span>
-          <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
-            CLOTHING
-          </span>
-        </Link>
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-10 md:flex"
-        >
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-xs uppercase tracking-[0.18em] text-neutral-600 transition-colors hover:text-[#9b7653]"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
-        <a
-          href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
-          className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
-        >
-          Get in Touch
-        </a>
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+          <Link
+            href="/"
+            aria-label="JOKS Clothing home"
+            className="flex flex-col items-center leading-none"
+          >
+            <span className="font-serif text-3xl font-bold tracking-[0.12em]">
+              JOKS
+            </span>
+            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
+              CLOTHING
+            </span>
+          </Link>
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-10 md:flex"
+          >
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-xs uppercase tracking-[0.18em] text-neutral-600 transition-colors hover:text-[#9b7653]"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+          <a
+            href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
+            className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
+          >
+            Get in Touch
+          </a>
         </div>
       </header>
+
+      <section className="px-6 pb-14 pt-16 text-center md:px-12 md:pb-20 md:pt-24">
+        <p className="mb-5 text-[10px] uppercase tracking-[0.4em] text-neutral-500 md:text-xs">
+          The JOKS Collection
+        </p>
+        <h1 className="font-serif text-5xl leading-tight md:text-7xl">
+          Designed to Be
+          <br />
+          Remembered.
+        </h1>{" "}
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-neutral-600">
+          Discover distinctive African menswear, where timeless cultural
+          influence meets contemporary craftsmanship.
+        </p>
+        <a
+          href="#collections"
+          className="mt-9 inline-block border-b border-neutral-800 pb-2 text-[10px] uppercase tracking-[0.22em] transition-opacity hover:opacity-50"
+        >
+          Explore the Collections
+        </a>
+      </section>
     </main>
   );
 };
