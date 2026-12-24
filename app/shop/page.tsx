@@ -176,7 +176,23 @@ const page = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {collections.map((collection) => (
+            <a
+              key={collection.id}
+              href={`#${collection.id}`}
+              className="group relatve block h-[390px] overflow-hidden bg-neutral-300"
+            >
+              <img
+                src={collection.image}
+                alt={`JOKS ${collection.name} collection`}
+                fill
+                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
       </section>
     </main>
   );
