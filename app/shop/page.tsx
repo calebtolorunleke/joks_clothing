@@ -2,6 +2,12 @@ import Link from "next/link";
 import React from "react";
 
 const page = () => {
+  const navigation = [
+    { name: "Home", href: "/" },
+    { name: "Collections", href: "#collections" },
+    { name: "The Edit", href: "#the-edit" },
+  ];
+
   const collections = [
     {
       name: "Agbada",
@@ -57,7 +63,7 @@ const page = () => {
   ];
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      <header>
+      <header className="border-b border-neutral-200 bg-[#f8f7f4]">
         <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-6 md:px-12">
           {" "}
           <Link
