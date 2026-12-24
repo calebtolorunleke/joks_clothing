@@ -215,6 +215,7 @@ const page = () => {
         </div>
       </section>
 
+      {/* joks edit */}
       <section
         id="pieces"
         className="scroll-mt-8 bg-[#efede8] px-6 py-20 md:px-12 md:py-28"
@@ -230,6 +231,7 @@ const page = () => {
           </p>
         </div>
 
+        {/* product category */}
         <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <article key={product.name} id={product.id} className="scroll-mt-8">
@@ -262,6 +264,8 @@ const page = () => {
         </div>
       </section>
 
+      {/* finishing touch  */}
+
       <section
         id="accessories"
         className="px-6 py-20 text-center md:px-12 md:py-28"
@@ -281,6 +285,26 @@ const page = () => {
           Enquire About Accessories
         </a>
       </section>
+
+      <footer className="bg-[#f8f7f4] px-6 py-10 md:px-12">
+        <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 border-t border-neutral-200 pt-8 text-center sm:flex-row sm:text-left">
+          <Link
+            href="/"
+            className="font-serif text-2xl font-bold tracking-widest"
+          >
+            JOKS
+          </Link>
+          <p className="text-[10px] uppercase tracking-[0.15em] text-neutral-500">
+            © {new Date().getFullYear()} JOKS Clothing. All rights reserved.
+          </p>
+          <a
+            href="mailto:info@joksclothing.com"
+            className="text-xs text-neutral-600 transition-colors hover:text-black"
+          >
+            info@joksclothing.com
+          </a>
+        </div>
+      </footer>
     </main>
   );
 };
