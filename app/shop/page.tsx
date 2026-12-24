@@ -181,7 +181,7 @@ const page = () => {
             <a
               key={collection.id}
               href={`#${collection.id}`}
-              className="group relatve block h-[390px] overflow-hidden bg-neutral-300"
+              className="group relative block h-[390px] overflow-hidden bg-neutral-300"
             >
               <img
                 src={collection.image}
@@ -190,6 +190,13 @@ const page = () => {
                 sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+              <div>
+                <p>{collection.description}</p>
+                <h3>{collection.name}</h3>
+                <span>Explore</span>
+              </div>
             </a>
           ))}
         </div>
