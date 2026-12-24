@@ -72,6 +72,26 @@ const page = () => {
               CLOTHING
             </span>
           </Link>
+          <div className="flex items-center gap-6 md:gap-10">
+            <Link
+              href="/"
+              className="text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-50"
+            >
+              Home
+            </Link>
+            <Link
+              href="/#our-story"
+              className="hidden text-[10px] uppercase tracking-[0.18em] transition-opacity hover:opacity-50 sm:block"
+            >
+              Our Story
+            </Link>
+            <a
+              href="mailto:info@joksclothing.com"
+              className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
+            >
+              Get in Touch
+            </a>
+          </div>
         </nav>
       </header>
     </main>
