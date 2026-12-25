@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 const page = () => {
-  const [category, setCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("all");
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Collections", href: "#collections" },
@@ -72,7 +72,14 @@ const page = () => {
     },
   ];
 
-  
+  const categories = [
+    { name: "All Pieces", id: "all" },
+    { name: "Agbada", id: "agbada" },
+    { name: "Senator Wear", id: "senator" },
+    { name: "Kaftans", id: "kaftans" },
+    { name: "Accessories", id: "accessories" },
+    { name: "Contemporary", id: "contemporary" },
+  ];
 
   function enquiryLink(productName: string) {
     const subject = encodeURIComponent(`Enquiry about ${productName}`);
@@ -82,6 +89,11 @@ const page = () => {
 
     return `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
   }
+
+  const filteredProducts =
+    activeCategory === "all"
+      ? products
+      : products.filter((product) => product.id === activeCategory);
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <header className="border-b border-neutral-200 bg-[#f8f7f4]">
@@ -244,8 +256,26 @@ const page = () => {
         </div>
 
         {/* product category */}
-        <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
+       {/* Product filters */}
+<div className="mb-12 flex flex-wrap justify-center gap-3">
+  {categories.map((category) => (
+    <button
+      key={category.id}
+      onClick={() => setActiveCategory(category.id)}
+      className={`border px-5 py-3 text-[10px] uppercase tracking-[0.15em] transition-colors ${
+        activeCategory === category.id
+          ? "border-[#242321] bg-[#242321] text-white"
+          : "border-neutral-300 text-neutral-600 hover:border-[#242321] hover:text-[#242321]"
+      }`}
+    >
+      {category.name}
+    </button>
+  ))}
+</div>
+
+{/* Product category */}
+<div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+  {filteredProducts.map((product)  => (
             <article key={product.name} id={product.id} className="scroll-mt-8">
               <Link href={enquiryLink(product.name)} className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
