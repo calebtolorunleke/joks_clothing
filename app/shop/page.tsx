@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 const page = () => {
+  const [category, setCategory] = useState("all");
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Collections", href: "#collections" },
@@ -61,7 +64,15 @@ const page = () => {
       image: "/product-two-piece.jpeg",
       id: "contemporary",
     },
+    {
+      name: "The Signature Accessories",
+      category: "Accessories Collection",
+      image: "/accessories.jpeg",
+      id: "accessories",
+    },
   ];
+
+  
 
   function enquiryLink(productName: string) {
     const subject = encodeURIComponent(`Enquiry about ${productName}`);
