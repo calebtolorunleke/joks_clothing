@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
+import RelatedProducts from "@/components/RelatedProducts";
 
 const products = [
   {
@@ -209,6 +210,9 @@ Thank you.`,
           </div>
         </div>
       </section>
+
+      {/* Related Products */}
+      <RelatedProducts currentProductSlug={product.slug} products={products} />
 
       {/* Return to Collection */}
       <section className="border-t border-neutral-200 px-6 py-16 text-center">
