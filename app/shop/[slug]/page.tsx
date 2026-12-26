@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProductGallery from "@/components/ProductGallery";
 
 const products = [
   {
@@ -134,7 +135,7 @@ Thank you.`,
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Product Image */}
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#efede8]">
+          {/* <div className="relative aspect-[3/4] overflow-hidden bg-[#efede8]">
             <Image
               src={product.image}
               alt={`JOKS ${product.name}`}
@@ -143,8 +144,19 @@ Thank you.`,
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-          </div>
+          </div> */}
 
+          {/* Product Image Gallery */}
+          <ProductGallery
+            productName={product.name}
+            images={[
+              product.image,
+              "/first.jpeg",
+              "/second.jpeg",
+              "/third.jpeg",
+              "/fouth.jpeg",
+            ]}
+          />
           {/* Product Information */}
           <div className="flex flex-col justify-center py-4 lg:py-12">
             <p className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[#9b7653]">
