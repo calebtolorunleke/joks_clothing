@@ -212,7 +212,7 @@ Thank you.`,
       </section>
 
       {/* Related Products */}
-      <RelatedProducts currentProductSlug={product.slug} products={products} />
+      {/* <RelatedProducts currentProductSlug={product.slug} products={products} /> */}
 
       {/* Return to Collection */}
       <section className="border-t border-neutral-200 px-6 py-16 text-center">
