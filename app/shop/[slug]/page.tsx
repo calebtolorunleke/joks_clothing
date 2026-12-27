@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
 import RelatedProducts from "@/components/RelatedProducts";
+import ProductOptions from "@/components/ProductOptions";
 
 const products = [
   {
@@ -103,7 +104,7 @@ Please share more details about this piece, including pricing, sizing and availa
 Thank you.`,
   );
 
-  const enquiryLink = `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
+  // const enquiryLink = `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
@@ -194,7 +195,7 @@ Thank you.`,
               </ul>
             </div>
 
-            <div className="mt-12">
+            {/* <div className="mt-12">
               <a
                 href={enquiryLink}
                 className="inline-flex w-full items-center justify-center bg-[#242321] px-8 py-5 text-[10px] uppercase tracking-[0.25em] text-white transition-colors duration-300 hover:bg-[#9b7653] sm:w-auto"
@@ -206,7 +207,9 @@ Thank you.`,
                 Contact our team for pricing, availability, sizing and
                 customisation enquiries.
               </p>
-            </div>
+            </div> */}
+
+            <ProductOptions productName={product.name} />
           </div>
         </div>
       </section>
