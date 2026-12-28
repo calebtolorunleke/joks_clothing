@@ -22,6 +22,7 @@ export type CartItem = {
 type CartContextType = {
   items: CartItem[];
   cartCount: number;
+  hydrated: boolean;
   addItem: (item: Omit<CartItem, "id" | "quantity">) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
@@ -103,6 +104,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       value={{
         items,
         cartCount,
+        hydrated,
         addItem,
         removeItem,
         updateQuantity,
