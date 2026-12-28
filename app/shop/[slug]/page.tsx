@@ -209,7 +209,13 @@ Thank you.`,
               </p>
             </div> */}
 
-            <ProductOptions productName={product.name} />
+            {/* <ProductOptions productName={product.name} /> */}
+
+            <ProductOptions
+              productName={product.name}
+              productSlug={product.slug}
+              productImage={product.image}
+            />
           </div>
         </div>
       </section>

@@ -1,15 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import { useCart } from "@/components/CartContext";
 
 type ProductOptionsProps = {
   productName: string;
+  productSlug: string;
+  productImage: string;
 };
 
-export default function ProductOptions({ productName }: ProductOptionsProps) {
+export default function ProductOptions({
+  productName,
+  productSlug,
+  productImage,
+}: ProductOptionsProps) {
   const [size, setSize] = useState("");
   const [colour, setColour] = useState("");
   const [customisation, setCustomisation] = useState("");
+  const [addedMessage, setAddedMessage] = useState("");
+
+  const { addItem } = useCart();
+
+  const handleAddToBag = () => {
+    addItem({
+      slug: productSlug,
+      name: productName,
+      image: productImage,
+      size: size || "Not specified",
+      colour: colour || "Not specified",
+      customisation: customisation || "None specified",
+    });
+
+    setAddedMessage(`${productName} added to your bag.`);
+
+    window.setTimeout(() => {
+      setAddedMessage("");
+    }, 3000);
+  };
 
   const subject = encodeURIComponent(`Custom Enquiry - ${productName}`);
 
@@ -42,7 +69,6 @@ Thank you.`,
         available options and customisation.
       </p>
 
-      {/* Size Selection */}
       <div className="mb-7">
         <label
           htmlFor="product-size"
@@ -68,7 +94,6 @@ Thank you.`,
         </select>
       </div>
 
-      {/* Colour Preference */}
       <div className="mb-7">
         <label
           htmlFor="product-colour"
@@ -87,7 +112,6 @@ Thank you.`,
         />
       </div>
 
-      {/* Customisation */}
       <div className="mb-8">
         <label
           htmlFor="product-customisation"
@@ -106,10 +130,23 @@ Thank you.`,
         />
       </div>
 
-      {/* Enquiry */}
+      <button
+        type="button"
+        onClick={handleAddToBag}
+        className="inline-flex w-full items-center justify-center bg-[#242321] px-8 py-5 text-[10px] uppercase tracking-[0.25em] text-white transition-colors duration-300 hover:bg-[#9b7653]"
+      >
+        Add to Bag
+      </button>
+
+      {addedMessage && (
+        <p className="mt-4 text-center text-xs text-[#9b7653]" role="status">
+          {addedMessage}
+        </p>
+      )}
+
       <a
         href={enquiryLink}
-        className="inline-flex w-full items-center justify-center bg-[#242321] px-8 py-5 text-[10px] uppercase tracking-[0.25em] text-white transition-colors duration-300 hover:bg-[#9b7653]"
+        className="mt-4 inline-flex w-full items-center justify-center border border-[#242321] px-8 py-5 text-[10px] uppercase tracking-[0.25em] transition-colors duration-300 hover:bg-[#efede8]"
       >
         Send Your Enquiry
       </a>
