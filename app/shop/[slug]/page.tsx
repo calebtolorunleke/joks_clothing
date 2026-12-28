@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductOptions from "@/components/ProductOptions";
+import CartLink from "@/components/CartLink";
 
 const products = [
   {
@@ -115,12 +116,16 @@ Thank you.`,
             JOKS
           </Link>
 
-          <Link
-            href="/shop"
-            className="text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-[#9b7653]"
-          >
-            Back to Shop
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/shop"
+              className="text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-[#9b7653]"
+            >
+              Back to Shop
+            </Link>
+
+            <CartLink />
+          </div>
         </div>
       </header>
 

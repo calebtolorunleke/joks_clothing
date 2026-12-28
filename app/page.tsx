@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
+import CartLink from "@/components/CartLink";
 
 const page = () => {
   const navigation = [
@@ -83,12 +84,23 @@ const page = () => {
               </a>
             ))}
           </div>
-          <Link
+          {/* <Link
             href="#shop"
             className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
           >
             Shop
-          </Link>
+          </Link> */}
+
+          <div className="flex items-center gap-6">
+            <Link
+              href="#shop"
+              className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
+            >
+              Shop
+            </Link>
+
+            <CartLink tone="light" />
+          </div>
         </nav>
       </header>
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import Image from "next/image";
+import CartLink from "@/components/CartLink";
 
 const page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -129,12 +130,16 @@ const page = () => {
               </Link>
             ))}
           </nav>
-          <a
-            href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
-            className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
-          >
-            Get in Touch
-          </a>
+          <div className="flex items-center gap-6">
+            <CartLink />
+
+            <a
+              href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
+              className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
+            >
+              Get in Touch
+            </a>
+          </div>
         </div>
       </header>
 
