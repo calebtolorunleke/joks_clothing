@@ -221,10 +221,16 @@ const page = () => {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {collections.map((collection) => (
-            <a
+            <button
               key={collection.id}
-              href={`#${collection.id}`}
-              className="group relative block h-[390px] overflow-hidden bg-neutral-300"
+              type="button"
+              onClick={() => {
+                setActiveCategory(collection.id);
+                document.getElementById("pieces")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+              className="group relative block h-[390px] w-full overflow-hidden bg-neutral-300 text-left"
             >
               <Image
                 src={collection.image}
@@ -244,7 +250,7 @@ const page = () => {
                   Explore
                 </span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </section>
