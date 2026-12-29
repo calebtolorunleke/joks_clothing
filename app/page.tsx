@@ -504,9 +504,7 @@ const page = () => {
 
           {/* bottom bar */}
           <div className="flex flex-col gap-4 pt-8 text-[10px] uppercase tracking-[0.15em] text-neutral-500 md:flex-row md:items-center md:justify-between">
-            <p>
-              © {new Date().getFullYear()} JOKS Clothing. All rights reserved.
-            </p>
+            <p>© 2026 JOKS Clothing. All rights reserved.</p>
 
             <p>Crafted with purpose. Worn with confidence.</p>
           </div>

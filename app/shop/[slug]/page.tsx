@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
@@ -93,20 +92,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const subject = encodeURIComponent(`Enquiry about ${product.name}`);
-
-  const body = encodeURIComponent(
-    `Hello JOKS Clothing,
-
-I would like to make an enquiry about ${product.name}.
-
-Please share more details about this piece, including pricing, sizing and availability.
-
-Thank you.`,
-  );
-
-  // const enquiryLink = `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
-
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       {/* Navigation */}
@@ -199,22 +184,6 @@ Thank you.`,
                 ))}
               </ul>
             </div>
-
-            {/* <div className="mt-12">
-              <a
-                href={enquiryLink}
-                className="inline-flex w-full items-center justify-center bg-[#242321] px-8 py-5 text-[10px] uppercase tracking-[0.25em] text-white transition-colors duration-300 hover:bg-[#9b7653] sm:w-auto"
-              >
-                Enquire About This Piece
-              </a>
-
-              <p className="mt-5 text-xs leading-6 text-neutral-500">
-                Contact our team for pricing, availability, sizing and
-                customisation enquiries.
-              </p>
-            </div> */}
-
-            {/* <ProductOptions productName={product.name} /> */}
 
             <ProductOptions
               productName={product.name}

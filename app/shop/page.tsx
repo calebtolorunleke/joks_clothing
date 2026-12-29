@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import CartLink from "@/components/CartLink";
 
-const page = () => {
+const Page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const navigation = [
     { name: "Home", href: "/" },
@@ -86,15 +86,6 @@ const page = () => {
     { name: "Accessories", id: "accessories" },
     { name: "Contemporary", id: "contemporary" },
   ];
-
-  function enquiryLink(productName: string) {
-    const subject = encodeURIComponent(`Enquiry about ${productName}`);
-    const body = encodeURIComponent(
-      `Hello JOKS Clothing,\n\nI would like to make an enquiry about ${productName}.\n\nPlease share more details about this piece, including pricing and availability.\n\nThank you.`,
-    );
-
-    return `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
-  }
 
   const filteredProducts =
     activeCategory === "all"
@@ -221,10 +212,16 @@ const page = () => {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {collections.map((collection) => (
-            <a
+            <button
               key={collection.id}
-              href={`#${collection.id}`}
-              className="group relative block h-[390px] overflow-hidden bg-neutral-300"
+              type="button"
+              onClick={() => {
+                setActiveCategory(collection.id);
+                document.getElementById("pieces")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+              className="group relative block h-[390px] w-full overflow-hidden bg-neutral-300 text-left"
             >
               <Image
                 src={collection.image}
@@ -244,7 +241,7 @@ const page = () => {
                   Explore
                 </span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </section>
@@ -347,7 +344,7 @@ const page = () => {
             JOKS
           </Link>
           <p className="text-[10px] uppercase tracking-[0.15em] text-neutral-500">
-            © {new Date().getFullYear()} JOKS Clothing. All rights reserved.
+            © 2026 JOKS Clothing. All rights reserved.
           </p>
           <a
             href="mailto:info@joksclothing.com"
@@ -361,4 +358,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
