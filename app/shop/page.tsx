@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import CartLink from "@/components/CartLink";
 
-const page = () => {
+const Page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const navigation = [
     { name: "Home", href: "/" },
@@ -86,15 +86,6 @@ const page = () => {
     { name: "Accessories", id: "accessories" },
     { name: "Contemporary", id: "contemporary" },
   ];
-
-  function enquiryLink(productName: string) {
-    const subject = encodeURIComponent(`Enquiry about ${productName}`);
-    const body = encodeURIComponent(
-      `Hello JOKS Clothing,\n\nI would like to make an enquiry about ${productName}.\n\nPlease share more details about this piece, including pricing and availability.\n\nThank you.`,
-    );
-
-    return `mailto:info@joksclothing.com?subject=${subject}&body=${body}`;
-  }
 
   const filteredProducts =
     activeCategory === "all"
@@ -367,4 +358,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

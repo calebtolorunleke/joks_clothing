@@ -40,6 +40,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const savedCart = localStorage.getItem("joks-shopping-bag");
 
       if (savedCart) {
+        // Restore the saved shopping bag after client hydration.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setItems(JSON.parse(savedCart));
       }
     } catch {
