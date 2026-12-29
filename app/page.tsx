@@ -35,21 +35,25 @@ const page = () => {
 
   const products = [
     {
+      slug: "the-royal-agbada",
       name: "The Royal Agbada",
       category: "Traditional Collection",
       image: "/product-agbada.jpeg",
     },
     {
+      slug: "the-classic-senator",
       name: "The Classic Senator",
       category: "Senator Collection",
       image: "/product-senator.jpeg",
     },
     {
+      slug: "the-signature-kaftan",
       name: "The Signature Kaftan",
       category: "Kaftan Collection",
       image: "/product-kaftan.jpeg",
     },
     {
+      slug: "the-modern-two-piece",
       name: "The Modern Two-Piece",
       category: "Contemporary Collection",
       image: "/product-two-piece.jpeg",
@@ -250,7 +254,11 @@ const page = () => {
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
-            <Link key={product.name} href="/shop" className="group block">
+            <Link
+              key={product.slug}
+              href={`/shop/${product.slug}`}
+              className="group block"
+            >
               <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
                 <Image
                   src={product.image}
