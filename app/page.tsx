@@ -97,7 +97,7 @@ const page = () => {
 
           <div className="flex items-center gap-6">
             <Link
-              href="#shop"
+              href="shop"
               className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
             >
               Shop
