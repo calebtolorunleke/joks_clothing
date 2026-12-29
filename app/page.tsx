@@ -111,7 +111,7 @@ const page = () => {
       {/* campaign hero */}
       <section className="relative flex min-h-screen items-end overflow-hidden bg-[#77736c]">
         <Image
-          src="/joks-campaigns.jpeg"
+          src="/joks-campaign.jpeg"
           alt="Joks Clothing luxury fashion campaign featuring elegant contemporary looks"
           fill
           priority
