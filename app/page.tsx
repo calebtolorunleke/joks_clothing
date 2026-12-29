@@ -97,7 +97,7 @@ const page = () => {
 
           <div className="flex items-center gap-6">
             <Link
-              href="#shop"
+              href="shop"
               className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
             >
               Shop
@@ -111,7 +111,7 @@ const page = () => {
       {/* campaign hero */}
       <section className="relative flex min-h-screen items-end overflow-hidden bg-[#77736c]">
         <Image
-          src="/joks-campaigns.jpeg"
+          src="/joks-campaign.jpeg"
           alt="Joks Clothing luxury fashion campaign featuring elegant contemporary looks"
           fill
           priority
