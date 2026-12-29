@@ -344,7 +344,7 @@ const Page = () => {
             JOKS
           </Link>
           <p className="text-[10px] uppercase tracking-[0.15em] text-neutral-500">
-            © {new Date().getFullYear()} JOKS Clothing. All rights reserved.
+            © 2026 JOKS Clothing. All rights reserved.
           </p>
           <a
             href="mailto:info@joksclothing.com"
