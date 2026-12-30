@@ -1,38 +1,12 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
-import CartLink from "@/components/CartLink";
+import { Header } from "@/components/layout/Header";
+import Hero from "@/components/home/Hero";
+import ShoppingExperiences from "@/components/home/ShoppingExperiences";
+import { ShopByCollection } from "@/components/home/ShopByCollection";
 
 const page = () => {
-  const navigation = [
-    { label: "Ready-to-Wear", href: "#ready-to-wear" },
-    { label: "Custom Design", href: "#custom-design" },
-    { label: "Our Story", href: "#our-story" },
-  ];
-
-  const collections = [
-    {
-      name: "Agbada",
-      image: "/agbada.jpeg",
-      description: "Make a statement",
-    },
-    {
-      name: "Senator Wear",
-      image: "/senator-wear.jpeg",
-      description: "Modern African elegance",
-    },
-    {
-      name: "Kaftans",
-      image: "/kaftans.jpeg",
-      description: "Effortless sophistication",
-    },
-    {
-      name: "Accessories",
-      image: "/accessories.jpeg",
-      description: "Complete the look",
-    },
-  ];
-
   const products = [
     {
       slug: "the-royal-agbada",
@@ -62,183 +36,17 @@ const page = () => {
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      <header className="absolute inset-x-0 top-0 z-20 text-white">
-        {" "}
-        <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 md:px-12">
-          <Link
-            href="/"
-            className="flex flex-col items-center leading-none text-white"
-            aria-label="Joks Clothing home"
-          >
-            <span className="font-serif text-4xl font-bold tracking-[0.12em]">
-              JOKS
-            </span>
-            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
-              CLOTHING
-            </span>
-          </Link>
-          <div className="hidden md:flex items-center gap-10">
-            {navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-          {/* <Link
-            href="#shop"
-            className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-          >
-            Shop
-          </Link> */}
-
-          <div className="flex items-center gap-6">
-            <Link
-              href="shop"
-              className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-            >
-              Shop
-            </Link>
-
-            <CartLink tone="light" />
-          </div>
-        </nav>
-      </header>
-
+      {/* header */}
+      <Header />
       {/* campaign hero */}
-      <section className="relative flex min-h-screen items-end overflow-hidden bg-[#77736c]">
-        <Image
-          src="/joks-campaign.jpeg"
-          alt="Joks Clothing luxury fashion campaign featuring elegant contemporary looks"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />{" "}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-black/10" />
-        <div className="relative z-[1] max-w-[1600px] px-6 pb-20 text-white md:px-12 md:pb-28">
-          <p className="mb-5 text-[10px] uppercase tracking-[0.5em] md:text-xs">
-            The Art of Dressing
-          </p>
-          <h1 className="max-w-3xl font-serif text-5xl leading-[1.05] md:text-7xl lg:text-8xl ">
-            Elegance in <br />
-            Every Detail .
-          </h1>
-
-          <a
-            href="#ready-to-wear"
-            className="mt-9 inline-block border-b border-white/80 pb-2 text-xs uppercase tracking-[0.2em] transition-opacity hover:opacity-60"
-          >
-            Discover Joks
-          </a>
-        </div>
-      </section>
+      <Hero />
 
       {/* two shopping experiences  */}
-      <section className="grid gap-8 px-6 py-20 md:grid-cols-2 md:px-12 md:py-28">
-        <div
-          id="ready-to-wear"
-          className="group relative min-h-[520px] overflow-hidden bg-neutral-300"
-        >
-          <Image
-            src="/ready-to-wear.jpeg"
-            alt="JOKS Ready-to-Wear fashion collection"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
 
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white md:p-12">
-            <p className="mb-3 text-xs uppercase tracking-[0.3em]">
-              The Collection
-            </p>
-            <h2 className="font-serif text-4xl md:text-5xl">Ready-to-Wear</h2>
-            <a
-              href="#shop"
-              className="mt-6 inline-block border-b border-white pb-2 text-xs uppercase tracking-[0.2em]"
-            >
-              Explore Collection
-            </a>
-          </div>
-        </div>
-
-        <div
-          id="custom-design"
-          className="group relative min-h-[520px] overflow-hidden bg-neutral-300"
-        >
-          <Image
-            src="/custom-design.jpeg"
-            alt="JOKS bespoke custom fashion design"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
-
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white md:p-12">
-            <p className="mb-3 text-xs uppercase tracking-[0.3em]">
-              Made for You
-            </p>
-            <h2 className="font-serif text-4xl md:text-5xl">Custom Design</h2>
-            <a
-              href="#shop"
-              className="mt-6 inline-block border-b border-white pb-2 text-xs uppercase tracking-[0.2em]"
-            >
-              Discover Bespoke
-            </a>
-          </div>
-        </div>
-      </section>
+      <ShoppingExperiences />
 
       {/* shop by collection */}
-      <section id="collections" className="px-6 py-20 md:px-12 md:py-28">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-4 text-xs uppercase tracking-[0.35em] text-neutral-500">
-            Discover JOKS
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl">
-            Shop by Collection
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-neutral-600">
-            Collections rooted in culture. Designed for modern elegance.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {collections.map((collection) => (
-            <Link
-              key={collection.name}
-              href="/shop"
-              className="group relative block h-[420px] overflow-hidden bg-neutral-300"
-            >
-              <Image
-                src={collection.image}
-                alt={`JOKS ${collection.name} collection`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-
-              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                <p className="mb-2 text-[10px] uppercase tracking-[0.25em]">
-                  {collection.description}
-                </p>
-                <h3 className="font-serif text-3xl">{collection.name}</h3>
-                <span className="mt-4 inline-block border-b border-white/80 pb-1 text-[10px] uppercase tracking-[0.2em]">
-                  Explore Collection
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
+      <ShopByCollection />
       {/* the joks edit */}
       <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto mb-14 max-w-2xl text-center">
@@ -296,7 +104,6 @@ const page = () => {
           </Link>
         </div>
       </section>
-
       {/* our story */}
       <section
         id="our-story"
@@ -343,7 +150,6 @@ const page = () => {
           </Link>
         </div>
       </section>
-
       {/* bespoke design */}
       <section id="bespoke" className="bg-[#242321] text-white">
         <div className="grid md:grid-cols-2">
@@ -383,7 +189,6 @@ const page = () => {
           </div>
         </div>
       </section>
-
       {/* footer */}
       <footer className="bg-[#242321] px-6 pt-16 pb-8 text-white md:px-12">
         <div className="mx-auto max-w-[1600px]">
