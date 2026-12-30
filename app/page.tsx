@@ -1,15 +1,9 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
-import CartLink from "@/components/CartLink";
+import { Header } from "@/components/layout/Header";
 
 const page = () => {
-  const navigation = [
-    { label: "Ready-to-Wear", href: "#ready-to-wear" },
-    { label: "Custom Design", href: "#custom-design" },
-    { label: "Our Story", href: "#our-story" },
-  ];
-
   const collections = [
     {
       name: "Agbada",
@@ -62,52 +56,8 @@ const page = () => {
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      <header className="absolute inset-x-0 top-0 z-20 text-white">
-        {" "}
-        <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 md:px-12">
-          <Link
-            href="/"
-            className="flex flex-col items-center leading-none text-white"
-            aria-label="Joks Clothing home"
-          >
-            <span className="font-serif text-4xl font-bold tracking-[0.12em]">
-              JOKS
-            </span>
-            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
-              CLOTHING
-            </span>
-          </Link>
-          <div className="hidden md:flex items-center gap-10">
-            {navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-          {/* <Link
-            href="#shop"
-            className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-          >
-            Shop
-          </Link> */}
-
-          <div className="flex items-center gap-6">
-            <Link
-              href="shop"
-              className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
-            >
-              Shop
-            </Link>
-
-            <CartLink tone="light" />
-          </div>
-        </nav>
-      </header>
-
+      {/* header */}
+      <Header />
       {/* campaign hero */}
       <section className="relative flex min-h-screen items-end overflow-hidden bg-[#77736c]">
         <Image
@@ -136,7 +86,6 @@ const page = () => {
           </a>
         </div>
       </section>
-
       {/* two shopping experiences  */}
       <section className="grid gap-8 px-6 py-20 md:grid-cols-2 md:px-12 md:py-28">
         <div
@@ -193,7 +142,6 @@ const page = () => {
           </div>
         </div>
       </section>
-
       {/* shop by collection */}
       <section id="collections" className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -238,7 +186,6 @@ const page = () => {
           ))}
         </div>
       </section>
-
       {/* the joks edit */}
       <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto mb-14 max-w-2xl text-center">
@@ -296,7 +243,6 @@ const page = () => {
           </Link>
         </div>
       </section>
-
       {/* our story */}
       <section
         id="our-story"
@@ -343,7 +289,6 @@ const page = () => {
           </Link>
         </div>
       </section>
-
       {/* bespoke design */}
       <section id="bespoke" className="bg-[#242321] text-white">
         <div className="grid md:grid-cols-2">
@@ -383,7 +328,6 @@ const page = () => {
           </div>
         </div>
       </section>
-
       {/* footer */}
       <footer className="bg-[#242321] px-6 pt-16 pb-8 text-white md:px-12">
         <div className="mx-auto max-w-[1600px]">
