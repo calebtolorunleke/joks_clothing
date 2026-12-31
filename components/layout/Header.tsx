@@ -1,13 +1,13 @@
 import Link from "next/link";
 import React from "react";
 import CartLink from "../CartLink";
-const navigation = [
-  { label: "Ready-to-Wear", href: "#ready-to-wear" },
-  { label: "Custom Design", href: "#custom-design" },
-  { label: "Our Story", href: "#our-story" },
-];
 
 export const Header = () => {
+  const navigation = [
+    { label: "Ready-to-Wear", href: "/#ready-to-wear" },
+    { label: "Custom Design", href: "/#custom-design" },
+    { label: "Our Story", href: "/#our-story" },
+  ];
   return (
     <header className="absolute inset-x-0 top-0 z-20 text-white">
       {" "}
@@ -26,13 +26,13 @@ export const Header = () => {
         </Link>
         <div className="hidden md:flex items-center gap-10">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               className="text-xs uppercase tracking-[0.16em] transition-opacity hover:opacity-60"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 

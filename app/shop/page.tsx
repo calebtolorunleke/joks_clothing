@@ -7,10 +7,11 @@ import CartLink from "@/components/CartLink";
 
 const Page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
+
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Collections", href: "#collections" },
-    { name: "The Edit", href: "#the-edit" },
+    { name: "The Edit", href: "#pieces" },
   ];
 
   const collections = [

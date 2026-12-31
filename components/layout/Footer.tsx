@@ -46,14 +46,14 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/custom-design"
+                  href="/#custom-design"
                   className="transition-colors hover:text-white"
                 >
                   Custom Design
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition-colors hover:text-white">
+                <Link href="/#our-story" className="transition-colors hover:text-white">
                   Our Story
                 </Link>
               </li>
@@ -91,7 +91,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="mailto:info@joksclothing.com?subject=JOKS%20Contact%20Enquiry"
                   className="transition-colors hover:text-white"
                 >
                   Contact Us
