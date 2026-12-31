@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useCart } from "@/components/CartContext";
+import { useCart } from "@/context/CartContext";
 
 type ProductOptionsProps = {
   productName: string;
