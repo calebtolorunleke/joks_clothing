@@ -42,10 +42,10 @@ Thank you.`,
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
+    <main className="flex flex-1 flex-col bg-[#f8f7f4] text-[#242321]">
       <Header variant="bag" />
 
-      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-16">
+      <section className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 lg:px-12 lg:py-16">
         <BagPageHeading />
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_350px]">
