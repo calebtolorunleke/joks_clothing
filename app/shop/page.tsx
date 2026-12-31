@@ -2,110 +2,21 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import ShopCollections from "@/components/shop/ShopCollections";
 import { ShopHero } from "@/components/shop/ShopHero";
-import ShopCategoryFilter from "@/components/shop/ShopCategoryFilter";
+import ShopModernStyleGallery from "@/components/shop/ShopModernStyleGallery";
+import ShopJoksEdit from "@/components/shop/ShopJoksEdit";
+import ShopAccessories from "@/components/shop/ShopAccessories";
 
 const Page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const products = [
-    {
-      name: "The Royal Agbada",
-      category: "Traditional Collection",
-      image: "/product-agbada.jpeg",
-      id: "agbada",
-      slug: "the-royal-agbada",
-    },
-    {
-      name: "The Classic Senator",
-      category: "Senator Collection",
-      image: "/product-senator.jpeg",
-      id: "senator",
-      slug: "the-classic-senator",
-    },
-    {
-      name: "The Signature Kaftan",
-      category: "Kaftan Collection",
-      image: "/product-kaftan.jpeg",
-      id: "kaftans",
-      slug: "the-signature-kaftan",
-    },
-    {
-      name: "The Modern Two-Piece",
-      category: "Contemporary Collection",
-      image: "/product-two-piece.jpeg",
-      id: "contemporary",
-      slug: "the-modern-two-piece",
-    },
-    {
-      name: "The Signature Accessories",
-      category: "Accessories Collection",
-      image: "/accessories.jpeg",
-      id: "accessories",
-      slug: "the-signature-accessories",
-    },
-  ];
-
-  const categories = [
-    { name: "All Pieces", id: "all" },
-    { name: "Agbada", id: "agbada" },
-    { name: "Senator Wear", id: "senator" },
-    { name: "Kaftans", id: "kaftans" },
-    { name: "Accessories", id: "accessories" },
-    { name: "Contemporary", id: "contemporary" },
-  ];
-
-  const filteredProducts =
-    activeCategory === "all"
-      ? products
-      : products.filter((product) => product.id === activeCategory);
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
       <Header variant="shop" />
-
-      {/* collections section  */}
       <ShopHero />
-
-      {/* modern style gallery */}
-      <section className="px-6 md:px-12">
-        <div className="relative mx-auto h-[380px] max-w-[1600px] overflow-hidden bg-neutral-300 md:h-[560px]">
-          <Image
-            src="/ready-to-wear.jpeg"
-            alt="JOKS Clothing ready-to-wear collection"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
-          <div className="absolute inset-y-0 left-0 flex max-w-xl flex-col justify-end p-8 text-white md:p-16">
-            <p className="mb-4 text-[10px] uppercase tracking-[0.35em]">
-              The Ready-to-Wear Edit
-            </p>
-            <h2 className="font-serif text-4xl leading-tight md:text-6xl">
-              Modern Style.
-              <br />
-              Timeless Identity.
-            </h2>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-white/85">
-              Explore pieces created for confidence, individuality and
-              effortless elegance.
-            </p>
-            <a
-              href="#pieces"
-              className="mt-7 w-fit border-b border-white pb-2 text-[10px] uppercase tracking-[0.2em]"
-            >
-              Discover the Edit
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Shop Collections */}
-
+      <ShopModernStyleGallery />
       <ShopCollections
         onCollectionSelect={(category) => {
           setActiveCategory(category);
@@ -116,83 +27,14 @@ const Page = () => {
       />
 
       {/* joks edit */}
-      <section
-        id="pieces"
-        className="scroll-mt-8 bg-[#efede8] px-6 py-20 md:px-12 md:py-28"
-      >
-        <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="mb-4 text-[10px] uppercase tracking-[0.35em] text-neutral-500">
-            Curated for the Modern Gentleman
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl">The JOKS Edit</h2>
-          <p className="mt-4 text-sm leading-7 text-neutral-600">
-            A considered selection of distinctive pieces, defined by detail, fit
-            and craftsmanship.
-          </p>
-        </div>
-
-        {/* product category */}
-        {/* Product filters */}
-        <ShopCategoryFilter
-          categories={categories}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-        />
-
-        {/* Product category */}
-        <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProducts.map((product) => (
-            <article key={product.name} id={product.id} className="scroll-mt-8">
-              <Link href={`/shop/${product.slug}`} className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-neutral-200">
-                  <Image
-                    src={product.image}
-                    alt={`JOKS ${product.name}`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="pt-5">
-                  <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-                    {product.category}
-                  </p>
-                  <h3 className="font-serif text-xl">{product.name}</h3>
-                  <p className="mt-2 text-xs text-neutral-600">
-                    Price on request
-                  </p>
-                  <span className="mt-4 inline-block border-b border-neutral-400 pb-1 text-[10px] uppercase tracking-[0.2em] transition-colors group-hover:border-black">
-                    Enquire About This Piece
-                  </span>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ShopJoksEdit
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+      />
 
       {/* finishing touch  */}
 
-      <section
-        id="accessories"
-        className="px-6 py-20 text-center md:px-12 md:py-28"
-      >
-        <p className="mb-4 text-[10px] uppercase tracking-[0.35em] text-neutral-500">
-          The Finishing Touch
-        </p>
-        <h2 className="font-serif text-4xl md:text-5xl">Complete Your Look.</h2>
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-neutral-600">
-          Discover the details that bring an outfit together. Contact our team
-          to enquire about available accessories and styling options.
-        </p>
-        <a
-          href="mailto:info@joksclothing.com?subject=JOKS%20Accessories%20Enquiry"
-          className="mt-8 inline-block border border-neutral-800 px-8 py-4 text-[10px] uppercase tracking-[0.2em] transition-colors hover:bg-neutral-900 hover:text-white"
-        >
-          Enquire About Accessories
-        </a>
-      </section>
+      <ShopAccessories />
 
       <footer className="bg-[#f8f7f4] px-6 py-10 md:px-12">
         <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 border-t border-neutral-200 pt-8 text-center sm:flex-row sm:text-left">
