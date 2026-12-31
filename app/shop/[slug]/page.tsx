@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductOptions from "@/components/ProductOptions";
-import CartLink from "@/components/CartLink";
+import { Header } from "@/components/layout/Header";
 
 const products = [
   {
@@ -94,25 +94,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      {/* Navigation */}
-      <header className="border-b border-neutral-200">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-12">
-          <Link href="/" className="font-serif text-2xl tracking-[0.2em]">
-            JOKS
-          </Link>
-
-          <div className="flex items-center gap-6">
-            <Link
-              href="/shop"
-              className="text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-[#9b7653]"
-            >
-              Back to Shop
-            </Link>
-
-            <CartLink />
-          </div>
-        </div>
-      </header>
+      <Header variant="product" />
 
       {/* Product Detail */}
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">

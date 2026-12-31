@@ -3,16 +3,12 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import Image from "next/image";
-import CartLink from "@/components/CartLink";
+import { Header } from "@/components/layout/Header";
 
 const Page = () => {
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const navigation = [
-    { name: "Home", href: "/" },
-    { name: "Collections", href: "#collections" },
-    { name: "The Edit", href: "#pieces" },
-  ];
+
 
   const collections = [
     {
@@ -94,46 +90,7 @@ const Page = () => {
       : products.filter((product) => product.id === activeCategory);
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      <header className="border-b border-neutral-200 bg-[#f8f7f4]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-          <Link
-            href="/"
-            aria-label="JOKS Clothing home"
-            className="flex flex-col items-center leading-none"
-          >
-            <span className="font-serif text-3xl font-bold tracking-[0.12em]">
-              JOKS
-            </span>
-            <span className="mt-1 text-[9px] font-medium tracking-[0.48em]">
-              CLOTHING
-            </span>
-          </Link>
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-10 md:flex"
-          >
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-xs uppercase tracking-[0.18em] text-neutral-600 transition-colors hover:text-[#9b7653]"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-6">
-            <CartLink />
-
-            <a
-              href="mailto:info@joksclothing.com?subject=JOKS%20Collection%20Enquiry"
-              className="border border-neutral-800 px-4 py-3 text-[10px] uppercase tracking-[0.18em] transition-colors hover:bg-neutral-900 hover:text-white md:px-6"
-            >
-              Get in Touch
-            </a>
-          </div>
-        </div>
-      </header>
+      <Header variant="shop" />
 
       {/* collections section  */}
 

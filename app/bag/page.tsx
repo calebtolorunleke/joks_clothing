@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { Header } from "@/components/layout/Header";
 
 export default function ShoppingBagPage() {
   const { items, cartCount, hydrated, removeItem, updateQuantity } = useCart();
@@ -45,21 +46,7 @@ Thank you.`,
 
   return (
     <main className="min-h-screen bg-[#f8f7f4] text-[#242321]">
-      {/* Navigation */}
-      <header className="border-b border-neutral-200">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-12">
-          <Link href="/" className="font-serif text-2xl tracking-[0.2em]">
-            JOKS
-          </Link>
-
-          <Link
-            href="/shop"
-            className="text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-[#9b7653]"
-          >
-            Continue Shopping
-          </Link>
-        </div>
-      </header>
+      <Header variant="bag" />
 
       {/* Page Heading */}
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-16">
