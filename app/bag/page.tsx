@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCart } from "@/components/CartContext";
+import { useCart } from "@/context/CartContext";
 
 export default function ShoppingBagPage() {
   const { items, cartCount, hydrated, removeItem, updateQuantity } = useCart();

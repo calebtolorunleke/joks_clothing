@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCart } from "@/components/CartContext";
+import { useCart } from "@/context/CartContext";
 
 type CartLinkProps = {
   tone?: "light" | "dark";
