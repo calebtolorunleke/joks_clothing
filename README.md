@@ -101,5 +101,4 @@ GitHub: https://github.com/calebtolorunleke/readapt_slit
 
 ---
 
-**JOKS CLOTHING**  
-Premium contemporary fashion.
+**JOKS CLOTHING**
