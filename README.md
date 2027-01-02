@@ -100,5 +100,3 @@ Features and functionality will be introduced progressively as the platform evol
 GitHub: https://github.com/calebtolorunleke/readapt_slit
 
 ---
-
-**JOKS CLOTHING**
