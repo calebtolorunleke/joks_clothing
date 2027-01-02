@@ -98,5 +98,3 @@ Features and functionality will be introduced progressively as the platform evol
 ## Repository
 
 GitHub: https://github.com/calebtolorunleke/readapt_slit
-
----
